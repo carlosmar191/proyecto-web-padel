@@ -20,6 +20,17 @@ cp .env.example .env.local  # y rellena con los valores que imprime `npx supabas
 npm run dev               # http://localhost:3000
 ```
 
+### Primer administrador
+
+Regístrate en `/registro` con tu correo y después, en la base de datos (local o SQL Editor de Supabase):
+
+```sql
+update public.perfiles set rol = 'administrador' where email = 'tu-correo@ejemplo.com';
+```
+
+El rol `empleado` da acceso al panel (`/admin`) sin poder tocar tarifas ni configuración.
+Los clientes no pueden cambiarse el rol a sí mismos (lo impide un disparador en la BD).
+
 ## Pruebas
 
 ```bash

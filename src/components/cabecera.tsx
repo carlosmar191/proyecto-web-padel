@@ -108,3 +108,15 @@ export function Cabecera() {
     </header>
   );
 }
+
+/** Versión sin estado para mostrar mientras se resuelve la ruta actual. */
+export function CabeceraSimple() {
+  return (
+    <header className="sticky top-0 z-40 border-b border-transparent">
+      <div className="contenedor flex h-16 items-center justify-between gap-4 md:h-20">
+        <Link href="/" aria-label="Club Pádel La Roda, inicio"><Logo /></Link>
+        <Link href="/reservar" className="boton boton-primario min-h-11">Reservar pista</Link>
+      </div>
+    </header>
+  );
+}

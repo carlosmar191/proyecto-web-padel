@@ -48,9 +48,9 @@ completadas las pasadas.
 | 1 | Auditoría, requisitos, arquitectura y diseño | ✅ Hecho |
 | 2 | Estructura de la web pública e inicio | ✅ Primera versión |
 | 3 | Esquema de BD, migraciones, Auth/perfiles y RLS | ✅ Hecho (registro, acceso, recuperación, perfil) |
-| 4 | Pistas, horarios, precios y configuración | ✅ BD y vistas públicas; ⏳ edición en admin |
+| 4 | Pistas, horarios, precios y configuración | ✅ Hecho: edición desde el panel (pistas, fotos, horarios, festivos, tarifas, configuración) |
 | 5 | Motor de reservas y disponibilidad real | ✅ Hecho: rejilla → duración → precio → confirmar → justificante |
-| 6 | Panel administrativo y calendario | ⏳ |
+| 6 | Panel administrativo y calendario | ✅ Hecho: resumen, calendario diario, reservas (filtros, detalle, cobro, notas, CSV), reserva manual, bloqueos, clientes, mensajes |
 | 7 | Cuenta de cliente, historial y cancelaciones | ✅ Hecho (cancelación según política) |
 | 8 | Notificaciones, promociones y noticias | ✅ Tablas; ⏳ interfaz y correo |
 | 9 | SEO, responsive, accesibilidad y rendimiento | 🟡 Metadatos, sitemap, robots, JSON-LD |
@@ -63,6 +63,7 @@ completadas las pasadas.
   ascenso de rol, cancelación, promociones, reserva manual, exclusión directa en BD, historial).
 - `tests/integracion/concurrencia.test.ts`: 8 clientes reservan la misma franja a la vez; solo 1 lo consigue.
 - `src/**/*.test.ts`: formato, rejilla de disponibilidad y política de cancelación.
+- Panel probado en navegador (escritorio y móvil): reserva manual, solape bloqueado, bloqueo, CSV, tarifa y festivo visibles en la web pública, subir/borrar foto, configuración.
 - Flujo completo probado en navegador (Playwright, iPhone): elegir franja sin sesión → registro → vuelve con la selección → confirmar → justificante → Mi cuenta → cancelar.
 
 ## Datos pendientes de confirmar por el club

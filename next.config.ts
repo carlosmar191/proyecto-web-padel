@@ -5,6 +5,10 @@ const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL ? new URL(process.env.N
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  experimental: {
+    // Fotos de pistas de hasta 5 MB desde el panel
+    serverActions: { bodySizeLimit: "6mb" },
+  },
   turbopack: {
     rules: {
       "*.css": {
@@ -24,8 +28,8 @@ const nextConfig: NextConfig = {
           },
         ]
       : [],
-    // Supabase local corre en 127.0.0.1: solo se permite en desarrollo
-    dangerouslyAllowLocalIP: process.env.NODE_ENV !== "production",
+    // Solo cuando Supabase es la instancia local (127.0.0.1); en producción Supabase es un dominio público.
+    dangerouslyAllowLocalIP: supabaseUrl ? ["127.0.0.1", "localhost"].includes(supabaseUrl.hostname) : false,
   },
   async headers() {
     return [

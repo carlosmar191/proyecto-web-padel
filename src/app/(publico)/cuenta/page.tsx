@@ -43,6 +43,10 @@ async function Contenido({ searchParams }: { searchParams: PageProps<"/cuenta">[
           </form>
         </div>
       </div>
+      {perfil.rol !== "cliente" ? (
+        <div className="mt-6"><Link href="/admin" className="boton boton-secundario">Ir al panel del club</Link></div>
+      ) : null}
+      {sp.aviso === "sin-permiso" ? <div className="mt-6"><Alerta>Tu cuenta no tiene acceso al panel del club.</Alerta></div> : null}
       {sp.aviso === "contrasena" ? <div className="mt-6"><Alerta tipo="ok">Contraseña actualizada.</Alerta></div> : null}
 
       <div className="mt-10 grid gap-8 lg:grid-cols-[1.3fr_1fr]">

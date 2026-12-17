@@ -78,7 +78,7 @@ export function puedeEmpezar(celdas: Celda[], indice: number, duracion: number, 
 }
 
 const formatoHora = new Intl.DateTimeFormat("es-ES", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Madrid" });
-export function horaMadrid(t: number | string) {
+export function horaMadrid(t: number | string | Date) {
   return formatoHora.format(new Date(t));
 }
 
@@ -91,4 +91,23 @@ export function sumarDias(fecha: string, dias: number) {
   const d = new Date(`${fecha}T12:00:00Z`);
   d.setUTCDate(d.getUTCDate() + dias);
   return d.toISOString().slice(0, 10);
+}
+
+const fmtFecha = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid" });
+/**
+ * Instante (Date) que corresponde a una fecha y hora locales de Madrid.
+ * Prueba los dos desfases posibles (+01:00 invierno, +02:00 verano).
+ */
+export function instanteMadrid(fecha: string, hora = "00:00"): Date {
+  for (const desfase of ["+01:00", "+02:00"]) {
+    const d = new Date(`${fecha}T${hora}:00${desfase}`);
+    if (fmtFecha.format(d) === fecha && horaMadrid(d) === hora) return d;
+  }
+  return new Date(`${fecha}T${hora}:00+01:00`);
+}
+
+/** Lunes (YYYY-MM-DD) de la semana de una fecha */
+export function lunesDe(fecha: string) {
+  const dow = new Date(`${fecha}T12:00:00Z`).getUTCDay() || 7;
+  return sumarDias(fecha, 1 - dow);
 }

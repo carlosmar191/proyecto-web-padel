@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { AlertTriangle } from "lucide-react";
 import { CabeceraPagina } from "@/components/cabecera-pagina";
 import { obtenerConfiguracion } from "@/lib/datos/publico";
@@ -61,7 +62,7 @@ export async function generateMetadata({ params }: PageProps<"/legal/[documento]
   return doc ? { title: doc.titulo, robots: { index: false } } : {};
 }
 
-export default async function PaginaLegal({ params }: PageProps<"/legal/[documento]">) {
+async function ContenidoPaginaLegal({ params }: PageProps<"/legal/[documento]">) {
   const { documento } = await params;
   const doc = DOCUMENTOS[documento as Clave];
   if (!doc) notFound();
@@ -95,5 +96,13 @@ export default async function PaginaLegal({ params }: PageProps<"/legal/[documen
         </div>
       </article>
     </>
+  );
+}
+
+export default function PaginaLegal(props: PageProps<"/legal/[documento]">) {
+  return (
+    <Suspense fallback={<div className="contenedor pt-12"><div className="tarjeta h-96 animate-pulse" /></div>}>
+      <ContenidoPaginaLegal {...props} />
+    </Suspense>
   );
 }

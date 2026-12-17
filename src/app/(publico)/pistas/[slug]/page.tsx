@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { GraficoPista } from "@/components/grafico-pista";
 import { EstadoPista } from "@/components/tarjeta-pista";
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }: PageProps<"/pistas/[slug]">):
   };
 }
 
-export default async function PaginaPista({ params }: PageProps<"/pistas/[slug]">) {
+async function ContenidoPaginaPista({ params }: PageProps<"/pistas/[slug]">) {
   const { slug } = await params;
   const pista = await obtenerPista(slug);
   if (!pista) notFound();
@@ -87,5 +88,13 @@ export default async function PaginaPista({ params }: PageProps<"/pistas/[slug]"
         </div>
       </div>
     </article>
+  );
+}
+
+export default function PaginaPista(props: PageProps<"/pistas/[slug]">) {
+  return (
+    <Suspense fallback={<div className="contenedor pt-12"><div className="tarjeta h-96 animate-pulse" /></div>}>
+      <ContenidoPaginaPista {...props} />
+    </Suspense>
   );
 }

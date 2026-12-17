@@ -49,3 +49,17 @@ describe("rejilla de disponibilidad", () => {
     expect(sumarDias("2027-03-28", 1)).toBe("2027-03-29");
   });
 });
+
+import { instanteMadrid, lunesDe } from "./franjas";
+describe("fechas de Madrid", () => {
+  it("convierte hora local a instante en invierno y verano", () => {
+    expect(instanteMadrid("2027-01-15", "10:00").toISOString()).toBe("2027-01-15T09:00:00.000Z");
+    expect(instanteMadrid("2027-07-15", "10:00").toISOString()).toBe("2027-07-15T08:00:00.000Z");
+    expect(instanteMadrid("2027-01-15").toISOString()).toBe("2027-01-14T23:00:00.000Z");
+  });
+  it("calcula el lunes de la semana", () => {
+    expect(lunesDe("2026-12-17")).toBe("2026-12-14");
+    expect(lunesDe("2026-12-20")).toBe("2026-12-14");
+    expect(lunesDe("2026-12-21")).toBe("2026-12-21");
+  });
+});
