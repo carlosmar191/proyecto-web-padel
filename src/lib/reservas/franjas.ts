@@ -111,3 +111,8 @@ export function lunesDe(fecha: string) {
   const dow = new Date(`${fecha}T12:00:00Z`).getUTCDay() || 7;
   return sumarDias(fecha, 1 - dow);
 }
+
+/** Fecha (YYYY-MM-DD) en Madrid de un instante */
+export const fechaMadrid = (t: string | Date) => fmtFecha.format(new Date(t));
+/** Valor para <input type="datetime-local"> en hora de Madrid */
+export const fechaHoraMadrid = (t: string | Date) => `${fechaMadrid(t)}T${horaMadrid(t)}`;

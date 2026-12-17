@@ -1,5 +1,6 @@
 "use server";
 
+import { avisarReserva } from "@/lib/correo/avisos";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { clientePublico } from "@/lib/supabase/publico";
@@ -47,5 +48,6 @@ export async function confirmarReserva(_p: EstadoReserva, datos: FormData): Prom
     p_jugadores: jugadores.length ? jugadores : undefined,
   });
   if (error || !data) return { mensaje: mensajeError(error), codigoError: error?.message };
+  await avisarReserva(data.estado === "confirmada" ? "reserva_confirmada" : "reserva_pendiente", data.id);
   redirect(`/cuenta/reservas/${data.codigo}?nueva=1`);
 }

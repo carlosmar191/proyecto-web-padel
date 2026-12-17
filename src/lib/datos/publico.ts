@@ -141,6 +141,16 @@ export async function obtenerNoticias(limite = 6): Promise<Noticia[]> {
   return data ?? [];
 }
 
+export async function obtenerNoticia(slug: string): Promise<Noticia | null> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag(ETIQUETAS.noticias);
+  const sb = clientePublico();
+  if (!sb) return null;
+  const { data } = await sb.from("noticias").select("*").eq("slug", slug).eq("estado", "publicada").maybeSingle();
+  return data;
+}
+
 export function urlImagen(bucket: "pistas" | "noticias", ruta: string) {
   const base = process.env.NEXT_PUBLIC_SUPABASE_URL;
   return `${base}/storage/v1/object/public/${bucket}/${ruta}`;

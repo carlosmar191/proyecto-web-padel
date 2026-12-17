@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { construirRejilla, horaMadrid, puedeEmpezar, sumarDias, type Disponibilidad } from "./franjas";
+import { construirRejilla, horaMadrid, puedeEmpezar, sumarDias, fechaHoraMadrid, type Disponibilidad } from "./franjas";
 
 const base: Disponibilidad = {
   fecha: "2027-01-12",
@@ -61,5 +61,12 @@ describe("fechas de Madrid", () => {
     expect(lunesDe("2026-12-17")).toBe("2026-12-14");
     expect(lunesDe("2026-12-20")).toBe("2026-12-14");
     expect(lunesDe("2026-12-21")).toBe("2026-12-21");
+  });
+});
+
+describe("fechaHoraMadrid", () => {
+  it("convierte UTC a hora de Madrid (invierno y verano)", () => {
+    expect(fechaHoraMadrid("2026-12-31T23:30:00Z")).toBe("2027-01-01T00:30");
+    expect(fechaHoraMadrid("2026-07-01T10:00:00Z")).toBe("2026-07-01T12:00");
   });
 });

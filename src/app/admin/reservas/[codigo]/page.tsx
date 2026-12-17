@@ -20,7 +20,7 @@ export default async function DetalleReserva({ params, searchParams }: PageProps
   await connection();
   const { sb } = await clienteStaff();
   const { data: r } = await sb.from("reservas")
-    .select("*, pista:pistas(nombre), perfil:perfiles!reservas_perfil_id_fkey(id, nombre, apellidos, email, telefono), jugadores:reservas_jugadores(nombre, orden), historial:reservas_historial(id, estado_anterior, estado_nuevo, creado_en, detalle, actor:perfiles(nombre, rol)), promocion:promociones(codigo)")
+    .select("*, pista:pistas(nombre), perfil:perfiles!reservas_perfil_id_fkey(id, nombre, apellidos, email, telefono), jugadores:reservas_jugadores(nombre, orden), historial:reservas_historial(id, estado_anterior, estado_nuevo, creado_en, detalle, actor:perfiles(nombre, rol)), promocion:promociones(codigo), avisos:notificaciones(id, tipo, estado, creado_en, destinatario)")
     .eq("codigo", codigo).maybeSingle();
   if (!r) notFound();
   const historial = [...(r.historial ?? [])].sort((a, b) => a.creado_en.localeCompare(b.creado_en));
@@ -74,6 +74,33 @@ export default async function DetalleReserva({ params, searchParams }: PageProps
           ))}
         </ol>
       </section>
+      {r.avisos?.length ? (
+        <section className="tarjeta mt-6 p-6">
+          <h2 className="mb-4 text-xl font-bold uppercase">Avisos al cliente</h2>
+          <ul className="space-y-2 text-sm">
+            {[...r.avisos].sort((a, b) => a.creado_en.localeCompare(b.creado_en)).map((n) => (
+              <li key={n.id} className="flex flex-wrap items-center gap-2">
+                <span className="w-40 text-texto-3">{momento.format(new Date(n.creado_en))}</span>
+                <span>{TIPOS_AVISO[n.tipo] ?? n.tipo}</span>
+                <span className="text-texto-3">a {n.destinatario}</span>
+                <span className={n.estado === "enviada" ? "text-lima" : n.estado === "fallida" ? "text-peligro" : "text-texto-3"}>· {ESTADOS_AVISO[n.estado]}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
     </div>
   );
 }
+
+const TIPOS_AVISO: Record<string, string> = {
+  reserva_confirmada: "Correo de confirmación",
+  reserva_pendiente: "Correo de reserva recibida",
+  reserva_cancelada: "Correo de cancelación",
+};
+const ESTADOS_AVISO: Record<string, string> = {
+  pendiente: "pendiente de envío",
+  enviada: "enviado",
+  fallida: "no se pudo enviar",
+  sin_configurar: "guardado; el envío de correos aún no está configurado",
+};

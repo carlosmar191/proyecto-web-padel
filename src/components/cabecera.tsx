@@ -10,6 +10,7 @@ export const ENLACES = [
   { href: "/pistas", texto: "Pistas" },
   { href: "/precios", texto: "Precios" },
   { href: "/horarios", texto: "Horarios" },
+  { href: "/noticias", texto: "Noticias" },
   { href: "/contacto", texto: "Contacto" },
 ] as const;
 

@@ -7,7 +7,8 @@ import { ResumenHorario } from "@/components/resumen-horario";
 import { ListaTarifas } from "@/components/lista-tarifas";
 import { DatosEstructurados } from "@/components/datos-estructurados";
 import { enlaceTelefono } from "@/lib/formato";
-import { obtenerConfiguracion, obtenerHorarios, obtenerPistas, obtenerTarifas } from "@/lib/datos/publico";
+import { TarjetaNoticia } from "@/components/tarjeta-noticia";
+import { obtenerConfiguracion, obtenerHorarios, obtenerNoticias, obtenerPistas, obtenerTarifas } from "@/lib/datos/publico";
 
 const VENTAJAS = [
   { icono: CalendarCheck2, titulo: "Disponibilidad real", texto: "Ves al momento qué pistas y horas quedan libres." },
@@ -17,11 +18,12 @@ const VENTAJAS = [
 ];
 
 export default async function Inicio() {
-  const [club, pistas, horarios, tarifas] = await Promise.all([
+  const [club, pistas, horarios, tarifas, noticias] = await Promise.all([
     obtenerConfiguracion(),
     obtenerPistas(),
     obtenerHorarios(),
     obtenerTarifas(),
+    obtenerNoticias(3),
   ]);
   const pistasActivas = pistas.filter((p) => p.estado === "activa").length;
 
@@ -141,6 +143,27 @@ export default async function Inicio() {
           </Link>
         </div>
       </section>
+
+      {/* NOVEDADES: solo si el club ha publicado algo */}
+      {noticias.length ? (
+        <section aria-labelledby="titulo-noticias" className="contenedor pt-20 md:pt-28">
+          <div className="mb-8 flex items-end justify-between gap-4">
+            <div>
+              <p className="etiqueta mb-3">Novedades</p>
+              <h2 id="titulo-noticias" className="titulo-seccion">Noticias del club</h2>
+            </div>
+            <Link href="/noticias" className="hidden items-center gap-1.5 text-sm font-semibold text-lima hover:underline sm:inline-flex">
+              Ver todas <ArrowRight className="size-4" aria-hidden="true" />
+            </Link>
+          </div>
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {noticias.map((n) => <TarjetaNoticia key={n.id} noticia={n} />)}
+          </div>
+          <Link href="/noticias" className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-lima sm:hidden">
+            Ver todas las noticias <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
+        </section>
+      ) : null}
 
       {/* UBICACIÓN */}
       <section aria-labelledby="titulo-ubicacion" className="contenedor pt-20 md:pt-28">

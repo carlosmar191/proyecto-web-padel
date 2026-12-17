@@ -1,5 +1,6 @@
 "use server";
 
+import { avisarReserva } from "@/lib/correo/avisos";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
@@ -16,8 +17,14 @@ export async function cambiarEstado(_p: EstadoAdmin, datos: FormData): Promise<E
     .safeParse({ id: datos.get("id"), estado: datos.get("estado"), motivo: datos.get("motivo") || undefined });
   if (!r.success) return { mensaje: "Datos no válidos." };
   const { sb } = await clienteStaff();
+  const { data: antes } = await sb.from("reservas").select("estado").eq("id", r.data.id).single();
   const { error } = await sb.rpc("cambiar_estado_reserva", { p_reserva: r.data.id, p_estado: r.data.estado, p_motivo: r.data.motivo });
   if (error) return { mensaje: mensajeError(error) };
+  // Avisar al cliente solo de los cambios que le afectan.
+  if (antes?.estado !== r.data.estado) {
+    if (r.data.estado === "cancelada") await avisarReserva("reserva_cancelada", r.data.id);
+    else if (r.data.estado === "confirmada" && antes?.estado === "pendiente") await avisarReserva("reserva_confirmada", r.data.id);
+  }
   revalidatePath("/admin", "layout");
   return { ok: true, mensaje: "Estado actualizado." };
 }
@@ -74,6 +81,7 @@ export async function crearReservaManual(_p: EstadoAdmin, datos: FormData): Prom
     p_notas: d.notas || undefined,
   });
   if (error || !data) return { mensaje: mensajeError(error) };
+  if (perfilId) await avisarReserva(data.estado === "confirmada" ? "reserva_confirmada" : "reserva_pendiente", data.id);
   revalidatePath("/admin", "layout");
   redirect(`/admin/reservas/${data.codigo}?nueva=1`);
 }

@@ -31,6 +31,13 @@ update public.perfiles set rol = 'administrador' where email = 'tu-correo@ejempl
 El rol `empleado` da acceso al panel (`/admin`) sin poder tocar tarifas ni configuración.
 Los clientes no pueden cambiarse el rol a sí mismos (lo impide un disparador en la BD).
 
+## Correos
+
+Los avisos de reserva (recibida, confirmada, cancelada) se guardan siempre en la tabla `notificaciones`.
+Con `RESEND_API_KEY` y `EMAIL_REMITENTE` se envían por Resend justo después de responder al usuario;
+`/api/tareas/avisos` (protegida con `CRON_SECRET`) reintenta los pendientes. Sin clave quedan como `sin_configurar`
+y el panel lo indica en el detalle de cada reserva.
+
 ## Pruebas
 
 ```bash

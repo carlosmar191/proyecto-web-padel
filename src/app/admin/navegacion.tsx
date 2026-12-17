@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  LayoutDashboard, CalendarRange, ListChecks, Grid2x2, Clock, Euro, Users, Mail, Settings, ExternalLink,
+  LayoutDashboard, CalendarRange, ListChecks, Grid2x2, Clock, Euro, Users, Mail, Settings, ExternalLink, Newspaper, TicketPercent,
 } from "lucide-react";
 
 export const SECCIONES = [
@@ -13,6 +13,8 @@ export const SECCIONES = [
   { href: "/admin/pistas", texto: "Pistas", icono: Grid2x2 },
   { href: "/admin/horarios", texto: "Horarios", icono: Clock },
   { href: "/admin/tarifas", texto: "Tarifas", icono: Euro },
+  { href: "/admin/promociones", texto: "Promociones", icono: TicketPercent },
+  { href: "/admin/noticias", texto: "Noticias", icono: Newspaper },
   { href: "/admin/clientes", texto: "Clientes", icono: Users },
   { href: "/admin/mensajes", texto: "Mensajes", icono: Mail },
   { href: "/admin/configuracion", texto: "Configuración", icono: Settings },

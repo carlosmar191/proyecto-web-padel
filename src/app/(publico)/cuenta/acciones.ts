@@ -1,5 +1,6 @@
 "use server";
 
+import { avisarReserva } from "@/lib/correo/avisos";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
@@ -37,8 +38,9 @@ export async function cancelarReserva(_p: EstadoAccion, datos: FormData): Promis
   const id = z.uuid().safeParse(datos.get("reserva"));
   if (!id.success) return { mensaje: "Reserva no válida." };
   const sb = await clienteServidor();
-  const { error } = await sb.rpc("cancelar_reserva", { p_reserva: id.data, p_motivo: "Cancelada por el cliente" });
+  const { data, error } = await sb.rpc("cancelar_reserva", { p_reserva: id.data, p_motivo: "Cancelada por el cliente" });
   if (error) return { mensaje: mensajeError(error) };
+  if (data) await avisarReserva("reserva_cancelada", data.id);
   revalidatePath("/cuenta");
   const codigo = String(datos.get("codigo") ?? "");
   if (/^LR-[0-9A-F]{8}$/.test(codigo)) redirect(`/cuenta/reservas/${codigo}?cancelada=1`);

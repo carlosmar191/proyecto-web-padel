@@ -52,12 +52,13 @@ completadas las pasadas.
 | 5 | Motor de reservas y disponibilidad real | ✅ Hecho: rejilla → duración → precio → confirmar → justificante |
 | 6 | Panel administrativo y calendario | ✅ Hecho: resumen, calendario diario, reservas (filtros, detalle, cobro, notas, CSV), reserva manual, bloqueos, clientes, mensajes |
 | 7 | Cuenta de cliente, historial y cancelaciones | ✅ Hecho (cancelación según política) |
-| 8 | Notificaciones, promociones y noticias | ✅ Tablas; ⏳ interfaz y correo |
+| 8 | Notificaciones, promociones y noticias | ✅ Noticias (panel + web), códigos promocionales, avisos de reserva por correo (registrados en `notificaciones`; se envían con Resend cuando haya clave) |
 | 9 | SEO, responsive, accesibilidad y rendimiento | 🟡 Metadatos, sitemap, robots, JSON-LD |
 | 10 | Pruebas integrales, seguridad, documentación y despliegue | 🟡 Pruebas BD y concurrencia |
 
 ## Pruebas actuales
 
+- `supabase/tests/contenido_test.sql`: 9 pruebas de permisos de noticias, promociones y notificaciones.
 - `supabase/tests/reservas_test.sql`: 35 pruebas (precios, solapes, reservas contiguas, horario
   semanal y especial, bloqueos, mantenimiento, duraciones, antelación, límite por cliente, RLS,
   ascenso de rol, cancelación, promociones, reserva manual, exclusión directa en BD, historial).
@@ -81,5 +82,6 @@ completadas las pasadas.
 
 - Proyecto de Supabase (región UE) y su `project_ref`.
 - Cuenta de Vercel y dominio.
-- Clave de Resend y remitente verificado para correos.
+- Clave de Resend y remitente verificado para correos (`RESEND_API_KEY`, `EMAIL_REMITENTE`). Sin ellos los avisos quedan guardados como «sin configurar».
+- `CRON_SECRET` y un cron (Vercel Cron) a `/api/tareas/avisos` para reintentar avisos pendientes.
 - Stripe (fase posterior).
