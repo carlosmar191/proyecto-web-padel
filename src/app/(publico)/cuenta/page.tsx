@@ -39,7 +39,7 @@ async function Contenido({ searchParams }: { searchParams: PageProps<"/cuenta">[
         <div className="flex gap-2">
           <Link href="/reservar" className="boton boton-primario flex-1"><CalendarPlus className="size-4" aria-hidden="true" /> Nueva reserva</Link>
           <form action={cerrarSesion}>
-            <button type="submit" className="boton boton-secundario" aria-label="Cerrar sesión"><LogOut className="size-4" aria-hidden="true" /><span className="hidden sm:inline">Salir</span></button>
+            <button type="submit" className="boton boton-secundario"><LogOut className="size-4" aria-hidden="true" /><span className="sr-only sm:not-sr-only">Salir</span></button>
           </form>
         </div>
       </div>

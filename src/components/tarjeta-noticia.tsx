@@ -10,7 +10,8 @@ export const CATEGORIAS: Record<string, string> = {
 const fecha = new Intl.DateTimeFormat("es-ES", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Madrid" });
 export const fechaNoticia = (iso: string | null) => (iso ? fecha.format(new Date(iso)) : "");
 
-export function TarjetaNoticia({ noticia }: { noticia: Noticia }) {
+export function TarjetaNoticia({ noticia, nivel = "h3" }: { noticia: Noticia; nivel?: "h2" | "h3" }) {
+  const Titulo = nivel;
   return (
     <article className="tarjeta group relative flex flex-col overflow-hidden transition-colors hover:border-borde-fuerte">
       <div className="relative aspect-[16/9] bg-superficie-2">
@@ -24,9 +25,9 @@ export function TarjetaNoticia({ noticia }: { noticia: Noticia }) {
         <p className="text-xs font-semibold tracking-wide text-lima uppercase">
           {CATEGORIAS[noticia.categoria]} · <time dateTime={noticia.publicada_en ?? undefined} className="text-texto-3">{fechaNoticia(noticia.publicada_en)}</time>
         </p>
-        <h3 className="mt-2 text-lg leading-snug font-bold">
+        <Titulo className="mt-2 text-lg leading-snug font-bold">
           <Link href={`/noticias/${noticia.slug}`} className="after:absolute after:inset-0">{noticia.titulo}</Link>
-        </h3>
+        </Titulo>
         {noticia.resumen ? <p className="mt-2 line-clamp-3 text-sm text-texto-2">{noticia.resumen}</p> : null}
       </div>
     </article>

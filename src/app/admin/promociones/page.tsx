@@ -56,7 +56,7 @@ export default async function PaginaPromociones({ searchParams }: PageProps<"/ad
       {promos?.length ? (
         <div className="tarjeta overflow-x-auto">
           <table className="w-full min-w-[36rem] text-sm">
-            <thead className="border-b border-borde text-left text-xs text-texto-3 uppercase"><tr><th className="p-3">Código</th><th className="p-3">Descuento</th><th className="p-3">Usos</th><th className="p-3">Estado</th><th className="p-3" /></tr></thead>
+            <thead className="border-b border-borde text-left text-xs text-texto-3 uppercase"><tr><th className="p-3">Código</th><th className="p-3">Descuento</th><th className="p-3">Usos</th><th className="p-3">Estado</th><th className="p-3"><span className="sr-only">Acciones</span></th></tr></thead>
             <tbody className="divide-y divide-borde">
               {promos.map((p) => (
                 <tr key={p.id}>

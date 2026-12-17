@@ -50,7 +50,7 @@ export default async function PaginaNoticias({ searchParams }: PageProps<"/admin
       {noticias?.length ? (
         <div className="tarjeta overflow-x-auto">
           <table className="w-full min-w-[36rem] text-sm">
-            <thead className="border-b border-borde text-left text-xs text-texto-3 uppercase"><tr><th className="p-3">Título</th><th className="p-3">Categoría</th><th className="p-3">Estado</th><th className="p-3" /></tr></thead>
+            <thead className="border-b border-borde text-left text-xs text-texto-3 uppercase"><tr><th className="p-3">Título</th><th className="p-3">Categoría</th><th className="p-3">Estado</th><th className="p-3"><span className="sr-only">Acciones</span></th></tr></thead>
             <tbody className="divide-y divide-borde">
               {noticias.map((n) => (
                 <tr key={n.id}>

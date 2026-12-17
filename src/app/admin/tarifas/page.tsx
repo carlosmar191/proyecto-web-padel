@@ -37,7 +37,7 @@ export default async function PaginaTarifas({ searchParams }: PageProps<"/admin/
       {tarifas?.length ? (
         <div className="tarjeta overflow-x-auto">
           <table className="w-full min-w-[40rem] text-sm">
-            <thead className="border-b border-borde text-left text-xs text-texto-3 uppercase"><tr><th className="p-3">Nombre</th><th className="p-3">Cuándo</th><th className="p-3">Pista</th><th className="p-3 text-right">Precio</th><th className="p-3">Prioridad</th><th className="p-3">Estado</th><th className="p-3" /></tr></thead>
+            <thead className="border-b border-borde text-left text-xs text-texto-3 uppercase"><tr><th className="p-3">Nombre</th><th className="p-3">Cuándo</th><th className="p-3">Pista</th><th className="p-3 text-right">Precio</th><th className="p-3">Prioridad</th><th className="p-3">Estado</th><th className="p-3"><span className="sr-only">Acciones</span></th></tr></thead>
             <tbody className="divide-y divide-borde">
               {tarifas.map((t) => (
                 <tr key={t.id}>

@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function NoEncontrada() {
   return (
-    <main className="contenedor grid flex-1 place-items-center py-24 text-center">
+    <main id="contenido" className="contenedor grid flex-1 place-items-center py-24 text-center">
       <div>
         <p className="font-display text-[8rem] leading-none font-extrabold text-lima">404</p>
         <h1 className="mt-2 text-3xl font-bold uppercase">Bola fuera</h1>

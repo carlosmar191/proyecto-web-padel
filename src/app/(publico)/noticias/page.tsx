@@ -19,7 +19,7 @@ export default async function PaginaNoticias() {
       <section className="contenedor pt-12">
         {noticias.length ? (
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {noticias.map((n) => <TarjetaNoticia key={n.id} noticia={n} />)}
+            {noticias.map((n) => <TarjetaNoticia key={n.id} noticia={n} nivel="h2" />)}
           </div>
         ) : (
           <p className="tarjeta p-8 text-center text-texto-2">El club todavía no ha publicado noticias.</p>

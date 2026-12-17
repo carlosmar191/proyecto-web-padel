@@ -12,7 +12,7 @@ export function Logo({ className = "" }: { className?: string }) {
         <circle cx="12" cy="13" r="3.4" fill="#c6f432" />
       </svg>
       <span className="font-display leading-none uppercase">
-        <span className="block text-[0.62rem] font-semibold tracking-[0.3em] text-texto-2">Club Pádel</span>
+        <span className="block text-[0.62rem] font-semibold tracking-[0.3em] text-texto-2">Club Pádel</span>{" "}
         <span className="block text-xl font-extrabold tracking-wide">La Roda</span>
       </span>
     </span>

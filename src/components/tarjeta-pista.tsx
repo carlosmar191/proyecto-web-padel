@@ -20,7 +20,8 @@ export function EstadoPista({ estado }: { estado: string }) {
   );
 }
 
-export function TarjetaPista({ pista }: { pista: Pista }) {
+export function TarjetaPista({ pista, nivel = "h3" }: { pista: Pista; nivel?: "h2" | "h3" }) {
+  const Titulo = nivel;
   const foto = pista.fotos[0];
   return (
     <Link
@@ -42,7 +43,7 @@ export function TarjetaPista({ pista }: { pista: Pista }) {
       </div>
       <div className="flex flex-1 flex-col gap-3 p-5">
         <div className="flex items-start justify-between gap-3">
-          <h3 className="text-2xl font-bold uppercase">{pista.nombre}</h3>
+          <Titulo className="text-2xl font-bold uppercase">{pista.nombre}</Titulo>
           <ArrowUpRight className="size-5 text-texto-3 transition-colors group-hover:text-lima" aria-hidden="true" />
         </div>
         <EstadoPista estado={pista.estado} />
