@@ -7,6 +7,9 @@ import { CabeceraPagina } from "@/components/cabecera-pagina";
 import { Leyenda, RejillaDisponibilidad } from "@/components/rejilla-disponibilidad";
 import { Pendiente } from "@/components/pendiente";
 import { clientePublico } from "@/lib/supabase/publico";
+import { perfilActual } from "@/lib/supabase/servidor";
+import { obtenerConfiguracion } from "@/lib/datos/publico";
+import { SelectorReserva } from "./selector";
 import { construirRejilla, hoyMadrid, sumarDias, type Disponibilidad } from "@/lib/reservas/franjas";
 
 export const metadata: Metadata = {
@@ -42,6 +45,8 @@ async function Contenido({ searchParams }: { searchParams: PageProps<"/reservar"
   }
 
   const rejilla = construirRejilla(disp);
+  const [perfil, club] = await Promise.all([perfilActual(), obtenerConfiguracion()]);
+  const texto = (k: string) => (typeof sp[k] === "string" ? (sp[k] as string) : undefined);
   const dias = Array.from({ length: 14 }, (_, i) => sumarDias(hoy, i));
 
   return (
@@ -54,7 +59,7 @@ async function Contenido({ searchParams }: { searchParams: PageProps<"/reservar"
             return (
               <li key={d}>
                 <Link
-                  href={`/reservar?fecha=${d}`}
+                  href={`/reservar?fecha=${d}${texto("pista") ? `&pista=${texto("pista")}` : ""}`}
                   aria-current={actual ? "date" : undefined}
                   scroll={false}
                   className={`flex w-16 flex-col items-center rounded-2xl border py-2.5 transition-colors ${
@@ -80,16 +85,23 @@ async function Contenido({ searchParams }: { searchParams: PageProps<"/reservar"
         <Pendiente titulo="Sin pistas publicadas">El club aún no ha publicado sus pistas.</Pendiente>
       ) : !rejilla.horas.length ? (
         <Pendiente titulo="Cerrado">No hay horario de apertura para este día.</Pendiente>
+      ) : disp.reservas_habilitadas ? (
+        <SelectorReserva
+          disp={disp}
+          conectado={Boolean(perfil)}
+          jugadores={{ pedir: club.pedir_nombres_jugadores, maximo: club.jugadores_por_reserva }}
+          preseleccion={{ pista: texto("pista"), hora: texto("hora"), duracion: Number(texto("duracion")) || undefined }}
+        />
       ) : (
         <RejillaDisponibilidad rejilla={rejilla} />
       )}
 
-      <p className="flex gap-3 rounded-2xl border border-info/30 bg-info/10 p-4 text-sm text-info">
-        <Info className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-        {disp.reservas_habilitadas
-          ? "Disponibilidad en tiempo real. La confirmación online con tu cuenta de cliente se activa en la próxima versión; mientras tanto, reserva por teléfono."
-          : "La reserva online aún no está activada por el club. Puedes consultar la disponibilidad y reservar por teléfono."}
-      </p>
+      {!disp.reservas_habilitadas ? (
+        <p className="flex gap-3 rounded-2xl border border-info/30 bg-info/10 p-4 text-sm text-info">
+          <Info className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+          La reserva online aún no está activada por el club. Puedes consultar la disponibilidad y reservar por teléfono.
+        </p>
+      ) : null}
     </div>
   );
 }

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, UserRound, X } from "lucide-react";
 import { Logo } from "./logo";
 
 export const ENLACES = [
@@ -59,6 +59,15 @@ export function Cabecera() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <Link
+            href="/cuenta"
+            aria-label="Mi cuenta"
+            aria-current={activo("/cuenta") ? "page" : undefined}
+            onClick={() => setAbierto(false)}
+            className="grid size-11 place-items-center rounded-full border border-borde-fuerte text-texto-2 transition-colors hover:text-texto aria-[current=page]:border-lima aria-[current=page]:text-lima"
+          >
+            <UserRound className="size-5" aria-hidden="true" />
+          </Link>
           <Link href="/reservar" className="boton boton-primario hidden min-h-11 sm:inline-flex">
             Reservar pista
           </Link>
@@ -78,7 +87,7 @@ export function Cabecera() {
       {abierto ? (
         <nav id="menu-movil" aria-label="Menú móvil" className="contenedor h-[calc(100dvh-4rem)] pb-8 md:hidden">
           <ul className="flex flex-col border-t border-borde pt-4">
-            {[{ href: "/", texto: "Inicio" }, ...ENLACES].map((e, i) => (
+            {[{ href: "/", texto: "Inicio" }, ...ENLACES, { href: "/cuenta", texto: "Mi cuenta" }].map((e, i) => (
               <li key={e.href} className="animate-entrada" style={{ animationDelay: `${i * 40}ms` }}>
                 <Link
                   href={e.href}

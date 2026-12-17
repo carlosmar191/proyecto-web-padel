@@ -27,6 +27,10 @@ begin
 end $$;
 grant execute on all functions in schema pg_temp to authenticated, anon;
 
+-- Partimos de una base limpia aunque haya datos de demostración (se restauran con el rollback)
+delete from public.reservas; delete from public.bloqueos_pistas; delete from public.horarios_especiales;
+delete from public.horarios_apertura; delete from public.reglas_precios; delete from public.promociones;
+
 -- ---------------------------------------------------------------------
 -- Datos de prueba (no comerciales)
 -- ---------------------------------------------------------------------
