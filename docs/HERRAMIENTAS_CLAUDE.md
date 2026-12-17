@@ -38,9 +38,8 @@ funcione igual en el ordenador del propietario y en las sesiones de Claude Code 
 
 ## Sesiones en la nube
 
-La red del entorno en la nube solo permite ciertos dominios. Para usar Context7 y Supabase desde
-ahí, el propietario debe permitir `mcp.context7.com`, `context7.com` y `mcp.supabase.com` en la
-configuración de red del entorno.
+El entorno en la nube ya permite `mcp.context7.com`, `context7.com` y `mcp.supabase.com`
+(configurado el 17/12/2026). Si se crea otro entorno, hay que volver a permitirlos.
 
 ## Pendiente para fases posteriores
 
