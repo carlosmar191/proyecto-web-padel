@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { BotonInstalar } from "@/components/app-instalable";
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { connection } from "next/server";
@@ -43,9 +44,10 @@ async function Contenido({ searchParams }: { searchParams: PageProps<"/cuenta">[
           </form>
         </div>
       </div>
-      {perfil.rol !== "cliente" ? (
-        <div className="mt-6"><Link href="/admin" className="boton boton-secundario">Ir al panel del club</Link></div>
-      ) : null}
+      <div className="mt-6 flex flex-wrap gap-2">
+        {perfil.rol !== "cliente" ? <Link href="/admin" className="boton boton-secundario">Ir al panel del club</Link> : null}
+        <BotonInstalar className="boton boton-secundario" />
+      </div>
       {sp.aviso === "sin-permiso" ? <div className="mt-6"><Alerta>Tu cuenta no tiene acceso al panel del club.</Alerta></div> : null}
       {sp.aviso === "contrasena" ? <div className="mt-6"><Alerta tipo="ok">Contraseña actualizada.</Alerta></div> : null}
 
