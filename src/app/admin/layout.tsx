@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Suspense } from "react";
+import { Suspense, ViewTransition } from "react";
 import { Logo } from "@/components/logo";
 import { Navegacion } from "./navegacion";
+import { EsqueletoPanel } from "./componentes";
 
 export const metadata: Metadata = { title: { default: "Administración", template: "%s · Administración" }, robots: { index: false } };
 
@@ -23,8 +24,11 @@ export default function LayoutAdmin({ children }: LayoutProps<"/admin">) {
         </Suspense>
       </aside>
       <main id="contenido" className="min-w-0 px-4 py-6 sm:px-6 lg:px-10 lg:py-10">
-        <Suspense fallback={<div className="tarjeta h-96 animate-pulse" aria-label="Cargando" />}>{children}</Suspense>
+        <Suspense fallback={<EsqueletoPanel />}>
+          <ViewTransition name="contenido">{children}</ViewTransition>
+        </Suspense>
       </main>
     </div>
   );
 }
+

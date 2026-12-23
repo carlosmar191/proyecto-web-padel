@@ -3,7 +3,6 @@
 import { avisarReserva } from "@/lib/correo/avisos";
 import { redirect } from "next/navigation";
 import { z } from "zod";
-import { clientePublico } from "@/lib/supabase/publico";
 import { clienteServidor } from "@/lib/supabase/servidor";
 import { mensajeError } from "@/lib/reservas/errores";
 
@@ -14,19 +13,6 @@ const entrada = z.object({
 });
 
 export type Presupuesto = { ok: true; precio_centimos: number } | { ok: false; mensaje: string };
-
-/** Precio orientativo para mostrar antes de confirmar. El definitivo se recalcula al reservar. */
-export async function consultarPrecio(pista: string, inicio: string, duracion: number): Promise<Presupuesto> {
-  const r = entrada.safeParse({ pista, inicio, duracion });
-  if (!r.success) return { ok: false, mensaje: "Datos no válidos." };
-  const sb = clientePublico();
-  if (!sb) return { ok: false, mensaje: "Reservas no disponibles." };
-  const { data, error } = await sb.rpc("calcular_precio", { p_pista: r.data.pista, p_inicio: r.data.inicio, p_duracion: r.data.duracion });
-  if (error) return { ok: false, mensaje: mensajeError(error) };
-  const fila = data?.[0];
-  if (!fila) return { ok: false, mensaje: mensajeError({ message: "TARIFA_NO_CONFIGURADA" }) };
-  return { ok: true, precio_centimos: fila.precio_centimos };
-}
 
 export type EstadoReserva = { mensaje?: string; codigoError?: string };
 

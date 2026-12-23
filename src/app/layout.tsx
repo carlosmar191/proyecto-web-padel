@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Barlow_Condensed, Manrope } from "next/font/google";
 import { SITE_URL } from "@/lib/supabase/entorno";
+import { RegistroApp } from "@/components/app-instalable";
 import "./globals.css";
 
 const titulos = Barlow_Condensed({
@@ -32,11 +33,14 @@ export const metadata: Metadata = {
     siteName: "Club Pádel La Roda",
   },
   formatDetection: { telephone: false },
+  appleWebApp: { capable: true, title: "Pádel La Roda", statusBarStyle: "black" },
+  icons: { apple: "/iconos/apple-touch-icon.png" },
 };
 
 export const viewport: Viewport = {
   themeColor: "#0b0d0c",
   colorScheme: "dark",
+  viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -47,6 +51,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Saltar al contenido
         </a>
         {children}
+        <RegistroApp />
       </body>
     </html>
   );

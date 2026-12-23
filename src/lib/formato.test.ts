@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { describirDias, enlaceTelefono, formatearDuracion, formatearPrecio } from "./formato";
+import { enlaceWhatsapp } from "@/components/whatsapp";
 
 describe("formato", () => {
   it("precios en euros", () => {
@@ -16,5 +17,12 @@ describe("formato", () => {
   });
   it("teléfono clicable", () => {
     expect(enlaceTelefono("+34 650 44 44 49")).toBe("tel:+34650444449");
+  });
+});
+
+describe("enlaceWhatsapp", () => {
+  it("añade el prefijo de España a un número de 9 cifras", () => {
+    expect(enlaceWhatsapp("650 44 44 49", "Hola")).toBe("https://wa.me/34650444449?text=Hola");
+    expect(enlaceWhatsapp("+34 650444449", "Hola")).toBe("https://wa.me/34650444449?text=Hola");
   });
 });

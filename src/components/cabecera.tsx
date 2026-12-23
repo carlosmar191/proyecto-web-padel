@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Menu, UserRound, X } from "lucide-react";
 import { Logo } from "./logo";
+import { BotonInstalar } from "./app-instalable";
 
 export const ENLACES = [
   { href: "/pistas", texto: "Pistas" },
@@ -104,6 +105,7 @@ export function Cabecera() {
           <Link href="/reservar" onClick={() => setAbierto(false)} className="boton boton-primario mt-8 w-full">
             Reservar pista
           </Link>
+          <div className="mt-3"><BotonInstalar /></div>
         </nav>
       ) : null}
     </header>

@@ -23,3 +23,15 @@ export function Cifra({ etiqueta, valor, detalle }: { etiqueta: string; valor: R
 export function Vacio({ children }: { children: React.ReactNode }) {
   return <p className="tarjeta p-6 text-center text-texto-2">{children}</p>;
 }
+
+export function EsqueletoPanel() {
+  return (
+    <div aria-label="Cargando" role="status" className="space-y-6">
+      <div className="esqueleto h-10 w-56" />
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {[0, 1, 2, 3].map((i) => <div key={i} className="esqueleto h-28" />)}
+      </div>
+      <div className="esqueleto h-80" />
+    </div>
+  );
+}

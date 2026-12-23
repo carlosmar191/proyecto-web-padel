@@ -1,7 +1,8 @@
 "use client";
 
-import Link from "next/link";
+import Link, { useLinkStatus } from "next/link";
 import { usePathname } from "next/navigation";
+import { BotonInstalar } from "@/components/app-instalable";
 import {
   LayoutDashboard, CalendarRange, ListChecks, Grid2x2, Clock, Euro, Users, Mail, Settings, ExternalLink, Newspaper, TicketPercent,
 } from "lucide-react";
@@ -35,6 +36,7 @@ export function Navegacion() {
             >
               <Icono className="size-4" aria-hidden="true" />
               {texto}
+              <Pendiente />
             </Link>
           </li>
         ))}
@@ -43,7 +45,16 @@ export function Navegacion() {
             <ExternalLink className="size-4" aria-hidden="true" /> Ver web
           </Link>
         </li>
+        <li className="shrink-0">
+          <BotonInstalar className="flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm text-texto-3 hover:text-texto" />
+        </li>
       </ul>
     </nav>
   );
+}
+
+/** Punto que late mientras carga la sección pulsada. */
+function Pendiente() {
+  const { pending } = useLinkStatus();
+  return <span aria-hidden="true" className={`ml-auto size-1.5 rounded-full bg-current transition-opacity ${pending ? "animate-pulso opacity-100" : "opacity-0"}`} />;
 }

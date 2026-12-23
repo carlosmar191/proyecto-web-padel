@@ -1,3 +1,4 @@
+import { IconoWhatsapp, enlaceWhatsapp } from "@/components/whatsapp";
 import type { Metadata } from "next";
 import { MapPin, Phone, Mail, Navigation } from "lucide-react";
 import { CabeceraPagina } from "@/components/cabecera-pagina";
@@ -46,6 +47,17 @@ export default async function PaginaContacto() {
                 <div>
                   <h2 className="text-sm font-semibold tracking-[0.14em] text-texto-3 uppercase">Correo</h2>
                   <a href={`mailto:${club.email}`} className="mt-1 block hover:text-lima">{club.email}</a>
+                </div>
+              </div>
+            ) : null}
+            {club.whatsapp ? (
+              <div className="flex gap-4">
+                <IconoWhatsapp className="mt-1 size-5 shrink-0 text-[#25d366]" />
+                <div>
+                  <h2 className="text-sm font-semibold tracking-[0.14em] text-texto-3 uppercase">WhatsApp</h2>
+                  <a href={enlaceWhatsapp(club.whatsapp)} target="_blank" rel="noopener noreferrer" className="mt-1 block text-lg font-semibold hover:text-lima">
+                    Escríbenos por WhatsApp
+                  </a>
                 </div>
               </div>
             ) : null}
